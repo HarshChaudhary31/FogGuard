@@ -1,0 +1,177 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Parameters:
+  SupabaseUrl:
+    Type: String
+    AllowedPattern: 'https://[a-z0-9-]+[.]supabase[.]co'
+  Origin: {Type: String, AllowedPattern: 'https?://[A-Za-z0-9.:-]+'}
+  RailSecretArn: {Type: String, Default: ''}
+  Interval: {Type: Number, Default: 5, MinValue: 2}
+  BufferMinutes: {Type: Number, Default: 5, MinValue: 0}
+  SafeMinutes: {Type: Number, Default: 10, MinValue: 1}
+  HighMinutes: {Type: Number, Default: 0, MinValue: 0}
+  StaleMinutes: {Type: Number, Default: 30, MinValue: 1}
+  FreshMinutes: {Type: Number, Default: 10, MinValue: 0}
+  PlatformMinutes: {Type: Number, Default: 5, MinValue: 0}
+  CooldownMinutes: {Type: Number, Default: 30, MinValue: 0}
+Conditions:
+  HasKey: !Not [!Equals [!Ref RailSecretArn, '']]
+Globals:
+  Function:
+    Runtime: python3.12
+    CodeUri: backend/
+    Timeout: 28
+    MemorySize: 512
+    Environment:
+      Variables:
+        WEATHER_RISK: "1"
+        FOGGUARD_TIMETABLE: "1"
+        SECRET: !Ref RailSecretArn
+        INTERVAL: !Ref Interval
+        BUFFER: !Ref BufferMinutes
+        SAFE: !Ref SafeMinutes
+        HIGH: !Ref HighMinutes
+        STALE: !Ref StaleMinutes
+        FRESH: !Ref FreshMinutes
+        PLATFORM: !Ref PlatformMinutes
+        COOLDOWN: !Ref CooldownMinutes
+Resources:
+  TokenVerifier:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: authorizer/
+      MemorySize: 128
+      Handler: verify.handler
+      Timeout: 10
+      Environment:
+        Variables:
+          SUPABASE_URL: !Ref SupabaseUrl
+  Store:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: uid, AttributeType: S}
+        - {AttributeName: id, AttributeType: S}
+        - {AttributeName: phase, AttributeType: S}
+        - {AttributeName: due, AttributeType: N}
+      KeySchema:
+        - {AttributeName: uid, KeyType: HASH}
+        - {AttributeName: id, KeyType: RANGE}
+      GlobalSecondaryIndexes:
+        - IndexName: Due
+          KeySchema:
+            - {AttributeName: phase, KeyType: HASH}
+            - {AttributeName: due, KeyType: RANGE}
+          Projection: {ProjectionType: ALL}
+      TimeToLiveSpecification: {AttributeName: expires, Enabled: true}
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings: {ThrottlingBurstLimit: 20, ThrottlingRateLimit: 10}
+      CorsConfiguration:
+        AllowOrigins: [!Ref Origin]
+        AllowHeaders: [Authorization, Content-Type]
+        AllowMethods: [POST, OPTIONS]
+      Auth:
+        DefaultAuthorizer: Passenger
+        Authorizers:
+          Passenger:
+            FunctionArn: !GetAtt TokenVerifier.Arn
+            AuthorizerPayloadFormatVersion: '2.0'
+            EnableSimpleResponses: true
+            EnableFunctionDefaultPermissions: true
+            Identity:
+              Headers: [Authorization]
+              ReauthorizeEvery: 0
+  Guest:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: app.guest
+      Policies:
+        - Statement:
+            - !If
+              - HasKey
+              - {Effect: Allow, Action: 'secretsmanager:GetSecretValue', Resource: !Ref RailSecretArn}
+              - {Effect: Deny, Action: 'secretsmanager:GetSecretValue', Resource: '*'}
+      Events:
+        RailLookup:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: /rail
+            Method: POST
+            Auth: {Authorizer: NONE}
+        Simulate:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: /simulate
+            Method: POST
+            Auth: {Authorizer: NONE}
+  PassengerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: app.handler
+      Environment:
+        Variables:
+          TABLE: !Ref Store
+          PREFIX: !Sub 'fg-${AWS::StackName}-'
+      Policies:
+        - Statement:
+            - !If
+              - HasKey
+              - {Effect: Allow, Action: 'secretsmanager:GetSecretValue', Resource: !Ref RailSecretArn}
+              - {Effect: Deny, Action: 'secretsmanager:GetSecretValue', Resource: '*'}
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:Query, dynamodb:DeleteItem]
+              Resource: !GetAtt Store.Arn
+            - Effect: Allow
+              Action: [sns:CreateTopic, sns:DeleteTopic, sns:Subscribe, sns:ListSubscriptionsByTopic]
+              Resource: !Sub 'arn:${AWS::Partition}:sns:${AWS::Region}:${AWS::AccountId}:fg-${AWS::StackName}-*'
+      Events:
+        Private:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Api, Path: '/{action}', Method: POST}
+  Worker:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: app.handler
+      Timeout: 110
+      Environment:
+        Variables:
+          TABLE: !Ref Store
+      Policies:
+        - Statement:
+            - !If
+              - HasKey
+              - {Effect: Allow, Action: 'secretsmanager:GetSecretValue', Resource: !Ref RailSecretArn}
+              - {Effect: Deny, Action: 'secretsmanager:GetSecretValue', Resource: '*'}
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:Query]
+              Resource: [!GetAtt Store.Arn, !Sub '${Store.Arn}/index/Due']
+            - Effect: Allow
+              Action: [sns:ListSubscriptionsByTopic, sns:Publish]
+              Resource: !Sub 'arn:${AWS::Partition}:sns:${AWS::Region}:${AWS::AccountId}:fg-${AWS::StackName}-*'
+      Events:
+        Monitor:
+          Type: Schedule
+          Properties:
+            Schedule: !Sub 'rate(${Interval} minutes)'
+  MonitorErrors:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions: [{Name: FunctionName, Value: !Ref Worker}]
+      Period: 300
+      Statistic: Sum
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+Outputs:
+  ApiUrl:
+    Value: !Sub 'https://${Api}.execute-api.${AWS::Region}.${AWS::URLSuffix}'

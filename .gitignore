@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env*
+!.env.example
+.aws-sam/
+samconfig.toml
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+.DS_Store
+fogguard.zip
+
+.vercel/
+*.sqlite3*
+*.pem
+*.key

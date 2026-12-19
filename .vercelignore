@@ -1,0 +1,10 @@
+.env*
+backend/
+authorizer/
+tests/
+*.zip
+*.sqlite3*
+*.key
+*.pem
+.aws-sam/
+samconfig.toml

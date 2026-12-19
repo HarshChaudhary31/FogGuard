@@ -1,0 +1,479 @@
+header {
+  border-top: none;
+  z-index: 1010;
+}
+header .wrap {
+  width: min(94%, 1370px);
+  height: 74px;
+}
+header nav,
+.tools {
+  gap: clamp(12px, 1.55vw, 25px);
+  align-items: center;
+}
+.brand span:last-child,
+.land em {
+  color: #ce500a;
+}
+.dark .brand span:last-child,
+.dark .land em {
+  color: #ff9a49;
+}
+.more {
+  position: relative;
+}
+.more div,
+.suggest {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 10px 35px #0e214723;
+  padding: 7px;
+  z-index: 30;
+  min-width: 210px;
+}
+.more a,
+.suggest button.link {
+  display: block;
+  text-align: left;
+  padding: 10px 12px;
+  width: 100%;
+  border-radius: 6px;
+}
+.more a:hover,
+.suggest button:hover,
+.suggest [data-selected="true"] {
+  background: var(--wash);
+}
+.land {
+  background:
+    linear-gradient(90deg, #fff9ef 2%, #fff9efcb 29%, transparent 59%),
+    url(/rail.png) center 54% / cover;
+  min-height: clamp(405px, 34vw, 570px);
+  padding: clamp(52px, 5vw, 90px) 0 106px;
+}
+.dark .land {
+  background-image:
+    linear-gradient(90deg, #081c35 3%, #081c35e3 30%, #081c3512 80%),
+    url(/rail.png);
+}
+.land h1 {
+  font-size: clamp(44px, 4.45vw, 80px);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+  margin: 16px 0;
+}
+.land em {
+  font-style: normal;
+}
+.land p {
+  max-width: 400px;
+  font-size: 18px;
+  color: inherit;
+}
+.kicker,
+.quick a,
+.tabs > *,
+.actions,
+.weather strong,
+.protect,
+.results article {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.kicker {
+  font-size: 12px;
+  letter-spacing: 1.8px;
+  font-weight: 850;
+}
+.travelBody {
+  margin-top: -68px;
+  padding-bottom: 38px;
+}
+.bookOnly .travelBody {
+  margin-top: 40px;
+}
+.bookOnly h1 {
+  margin-bottom: 24px;
+}
+.finder,
+.results,
+.quick {
+  background: var(--paper);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+}
+.finder {
+  box-shadow: 0 12px 34px #142f5812;
+  padding: 0 28px 28px;
+}
+.tabs {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 22px;
+}
+.tabs > * {
+  padding: 17px 0;
+  color: var(--muted);
+}
+.tabs b {
+  border-bottom: 3px solid #f37821;
+  color: var(--ink);
+}
+.searchLine {
+  display: grid;
+  grid-template-columns: 1fr 34px 1fr 0.85fr 0.73fr auto;
+  align-items: end;
+  gap: 12px;
+}
+.searchLine > * {
+  min-width: 0;
+}
+.withIcon,
+.stationPick {
+  position: relative;
+  min-width: 0;
+}
+.withIcon svg {
+  width: 18px;
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+  pointer-events: none;
+}
+.withIcon :is(input, select) {
+  padding: 0 9px 0 37px;
+  width: 100%;
+  height: 50px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  min-width: 0;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.suggest {
+  left: 0;
+  max-height: 275px;
+  overflow: auto;
+  min-width: min(280px, 100%);
+}
+button.link.exchange {
+  border: 1px solid var(--line);
+  padding: 0;
+  border-radius: 50%;
+  height: 34px;
+  margin-bottom: 8px;
+}
+.finder button.orange,
+.protect .btn {
+  background: #ff8934 !important;
+  color: #101f3b;
+  height: 50px;
+  border-radius: 8px;
+  gap: 9px;
+}
+.quick {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 23px 0;
+  margin: 26px 0;
+}
+.quick a {
+  justify-content: center;
+  border-right: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 15px;
+}
+.quick a:last-child {
+  border: none;
+}
+.quick a svg:first-child {
+  width: 42px;
+  height: 42px;
+  background: var(--wash);
+  padding: 10px;
+  border-radius: 12px;
+  color: var(--accent);
+}
+.quick a:hover,
+.actions a:hover {
+  text-decoration: underline;
+}
+.protect {
+  justify-content: space-between;
+  background: #112d59;
+  color: white;
+  border-radius: 16px;
+  padding: 30px 36px;
+  flex-wrap: wrap;
+}
+.protect p,
+.ticketBar p {
+  color: #dae6fa;
+}
+.travelBody footer {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 24px 0;
+}
+.results {
+  margin: 24px 0;
+  padding: 26px;
+  overflow-wrap: anywhere;
+}
+.results article {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  flex-wrap: wrap;
+}
+.results article > div {
+  flex: 1 1 230px;
+}
+.results input {
+  margin: 16px 0;
+}
+.actions {
+  flex-wrap: wrap;
+  font-size: 14px;
+  gap: 16px;
+}
+.weather,
+.trip,
+.suggestions {
+  grid-column: 1/-1;
+  background: var(--wash);
+  border-radius: 12px;
+  padding: 20px;
+  display: grid;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.trip > div,
+.routeLine details {
+  border-left: 3px solid #9baec8;
+  padding: 12px 20px;
+  position: relative;
+}
+.routeLine summary span {
+  float: right;
+}
+.routeLine details:before,
+.trip > div:before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: -8px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #9baec8;
+}
+.routeLine [data-phase="done"]:before {
+  background: #158550;
+}
+.routeLine [data-phase="current"]:before,
+.trip > div:before {
+  background: #2374ee;
+}
+.transfer {
+  color: var(--accent);
+  font-weight: 800;
+}
+.railMap {
+  height: 350px;
+  z-index: 0;
+}
+@media (max-width: 1150px) {
+  .searchLine {
+    grid-template-columns: 1fr 34px 1fr;
+  }
+  .searchLine > label {
+    grid-column: span 1;
+  }
+  .searchLine > label + label {
+    grid-column: 3;
+  }
+  .orange {
+    grid-column: 1/-1;
+  }
+  .quick {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .quick a {
+    border: none;
+    justify-content: start;
+    padding-left: 20px;
+  }
+}
+@media (max-width: 760px) {
+  header .wrap {
+    height: 64px;
+  }
+  .land {
+    min-height: 340px;
+    padding: 30px 0 110px;
+    background-position: 62% center;
+    background-size: cover;
+  }
+  .land h1 {
+    font-size: clamp(33px, 7vw, 45px);
+  }
+  .land p {
+    font-size: 14px;
+    max-width: 60%;
+  }
+  .land .kicker {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .travelBody {
+    margin-top: -50px;
+  }
+  .finder,
+  .results,
+  .protect {
+    padding: 16px;
+  }
+  .finder {
+    padding-top: 0;
+  }
+  .tabs {
+    font-size: 13px;
+    gap: 18px;
+    margin-bottom: 14px;
+  }
+  .tabs > * {
+    gap: 5px;
+  }
+  .tabs svg {
+    width: 18px;
+  }
+  .searchLine {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    position: relative;
+  }
+  .fgCombo,
+  .searchLine > label + label {
+    grid-column: 1/-1;
+  }
+  .searchLine > label + label {
+    grid-column: 2;
+  }
+  .searchLine > label {
+    min-width: 0;
+  }
+  .withIcon :is(input, select) {
+    font-size: 14px;
+    padding-left: 30px;
+  }
+  .withIcon svg {
+    left: 7px;
+  }
+  .exchange {
+    position: absolute;
+    right: 10px;
+    top: 70px;
+    background: var(--paper) !important;
+    width: 34px;
+    transform: rotate(90deg);
+    z-index: 2;
+  }
+  .quick a {
+    padding-left: 8px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .quick a svg:first-child {
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+    flex-shrink: 0;
+  }
+  .quick {
+    margin: 16px 0;
+    gap: 12px 0;
+  }
+  .quick svg:last-child:not(:first-child) {
+    display: none;
+  }
+  .routeLine summary span {
+    display: block;
+    float: none;
+  }
+  .more div {
+    position: static;
+    box-shadow: none;
+  }
+  .more[open] {
+    max-height: 40vh;
+    overflow: auto;
+  }
+  .tools {
+    gap: 8px;
+  }
+}
+@media (max-width: 760px) {
+  .land,
+  .dark .land {
+    background-size:
+      100% 100%,
+      auto 310px;
+    background-position:
+      center,
+      60% bottom;
+    background-repeat: no-repeat;
+    background-color: #fff9ef;
+    background-image:
+      linear-gradient(170deg, #fff9ef 19%, #fff9efdf 39%, transparent 65%),
+      url(/rail.png);
+    min-height: 385px;
+  }
+  .dark .land {
+    background-color: #081c35;
+    background-image:
+      linear-gradient(170deg, #081c35 20%, #081c35eb 40%, transparent 75%),
+      url(/rail.png);
+  }
+  .land p {
+    max-width: 80%;
+  }
+  .land h1 {
+    margin: 12px 0;
+  }
+}
+.profile .ticketBar {
+  margin-bottom: 20px;
+}
+.profile h2 {
+  overflow-wrap: anywhere;
+}
+.profile > button {
+  margin-top: 16px;
+}
+[data-risk="Missed"] {
+  color: var(--ink);
+}
+.routeLine .issue {
+  color: #bf3225;
+}
+.dark .routeLine .issue {
+  color: #ff9286;
+}
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .btn {
+    transition: none;
+  }
+}

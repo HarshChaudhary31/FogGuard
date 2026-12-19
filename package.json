@@ -1,0 +1,35 @@
+{
+  "name": "fogguard",
+  "version": "1.0.0",
+  "description": "Fog-aware railway connection planner and guest simulator",
+  "scripts": {
+    "test": "PYTHONPATH=backend python3 -m unittest discover -s tests -v",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "lint": "eslint src",
+    "test:ui": "node --experimental-strip-types --test tests/frontend.mjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@supabase/supabase-js": "^2.120.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/leaflet": "^1.9.23",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.94.0",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^6.4.6"
+  },
+  "private": true
+}

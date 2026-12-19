@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: fogguard-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 60 render_api:application
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.12"
+      - key: FOGGUARD_STORAGE
+        value: supabase
+      - key: FOGGUARD_POOLER_HOST
+        sync: false
+      - key: FOGGUARD_DB_PASSWORD
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLIC_KEY
+        sync: false

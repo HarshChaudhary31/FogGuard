@@ -1,0 +1,126 @@
+.fgCombo,
+.fgField,
+.serviceSelect {
+  min-width: 0;
+}
+.fgCombo label,
+.modeSelect {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--ink);
+}
+.fgField,
+.modeSelect > span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 7px;
+}
+.fgField svg,
+.modeSelect svg {
+  position: absolute;
+  left: 13px;
+  color: var(--accent);
+  pointer-events: none;
+}
+.fgField svg.fgArrow,
+.modeSelect svg {
+  left: auto;
+  right: 12px;
+  color: var(--muted);
+}
+.fgField input,
+.modeSelect select {
+  margin: 0;
+  appearance: none;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  height: 50px;
+  width: 100%;
+  min-width: 0;
+  border-radius: 9px;
+  font-size: 14px;
+  text-overflow: ellipsis;
+}
+.fgCombo .fgField input {
+  margin: 0;
+  padding: 0 42px 0 43px;
+}
+.modeSelect select {
+  padding: 0 36px 0 13px;
+  cursor: pointer;
+}
+.modeSelect {
+  width: min(100%, 340px);
+  min-width: 0;
+}
+.modeSelect > span {
+  margin: 0;
+}
+.fgField input[aria-expanded="true"],
+.modeSelect select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--wash);
+}
+.fgOptions {
+  position: fixed;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  box-shadow: 0 12px 32px #081a3833;
+  padding: 6px;
+  z-index: 3000;
+}
+.fgOptions button.link[role="option"] {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 11px 13px;
+  text-align: left;
+  justify-content: stretch;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  color: var(--ink);
+  border-radius: 7px;
+}
+.fgOptions button.link:is([data-active="true"], :hover:enabled) {
+  background: var(--wash);
+}
+.fgOptions button[aria-selected="true"] {
+  box-shadow: inset 3px 0 #f68733;
+  background: var(--wash);
+}
+.fgOptions button:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+.fgOptions small,
+.serviceSelect small,
+.fgOptions [role="status"] {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.fgOptions [role="status"] {
+  padding: 12px;
+}
+.serviceSelect > small {
+  display: block;
+  margin-top: 5px;
+}
+@media (max-width: 760px) {
+  .fgField input,
+  .modeSelect select {
+    font-size: 16px;
+  }
+  .modeSelect {
+    width: 100%;
+  }
+}
