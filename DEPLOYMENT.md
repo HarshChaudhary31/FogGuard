@@ -28,7 +28,7 @@ Use Vercel Hobby, Render Free and your existing Supabase Free project. This proc
 2. Set the new login password. With the official PostgreSQL client, copy the **Session pooler** host and project reference from Supabase → Connect. Run the following locally, replacing the values in angle brackets. Enter your existing database administrator password when prompted. At the psql prompt set a fresh, unique password generated in a password manager for fogguard_runtime. Store it privately. Never give Render the administrator password.
 
 ```sh
-psql "host=<pooler-host> port=5432 user=postgres.<project-ref> dbname=postgres sslmode=verify-full sslrootcert=system" -W
+psql "host=<pooler-host> port=5432 user=postgres.<project-ref> dbname=postgres sslmode=verify-full sslrootcert=backend/supabase-ca.crt" -W
 ```
 
 ```text
@@ -107,3 +107,5 @@ VITE_GOOGLE_AUTH=false
 - **Live running data is unavailable.** Leave RAILRADAR_KEY unset until authorized. To enable it, obtain licensed station search, between-station and live train access, add RAILRADAR_KEY only to Render, set LIVE_REFRESH in seconds to fit quota (default 120, minimum 60), then restart. Verify two real trains, origin dates, timestamps and delays against the provider. A true liveEnabled flag means a key is configured, not that the provider works.
 - Render refreshes journeys on authenticated state requests. It has no EventBridge worker or SNS delivery. Session alerts require the app to be open. The separate AWS deployment in README provides the scheduled path. Do not promise unattended monitoring, ticket availability or delivered notifications without a live test.
 - If checks fail, stop new traffic, revert to the previous compatible frontend and backend versions, keep the PostgreSQL data and original SQLite backup, and verify ownership and counts before reopening. Do not drop the schema or revert to ephemeral storage.
+
+The shared pooler uses the [Supabase Root 2021 CA](https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt). Run psql from the repository root. Refresh backend/supabase-ca.crt before CA rotation or April 26, 2031, keeping verify-full enabled.

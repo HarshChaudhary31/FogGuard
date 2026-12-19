@@ -3,6 +3,7 @@
 import os
 import re
 from contextlib import contextmanager
+from pathlib import Path
 
 import psycopg
 from psycopg.types.json import Jsonb
@@ -26,7 +27,7 @@ def settings():
         user="fogguard_runtime." + ref,
         password=password,
         sslmode="verify-full",
-        sslrootcert="system",
+        sslrootcert=str(Path(__file__).with_name("supabase-ca.crt")),
         connect_timeout=8,
         prepare_threshold=None,
     )
